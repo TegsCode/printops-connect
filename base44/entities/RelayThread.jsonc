@@ -1,0 +1,191 @@
+{
+  "name": "RelayThread",
+  "type": "object",
+  "properties": {
+    "subject": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "email",
+        "whatsapp",
+        "instagram",
+        "phone",
+        "walk_in"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "pink",
+        "purple",
+        "yellow"
+      ],
+      "default": "whatsapp"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "waiting",
+        "closed"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "gray"
+      ],
+      "default": "open"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "red"
+      ],
+      "default": "normal"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "assignee_id": {
+      "type": "string"
+    },
+    "assignee_name": {
+      "type": "string"
+    },
+    "assignee_email": {
+      "type": "string"
+    },
+    "created_by_email": {
+      "type": "string"
+    },
+    "participant_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Everyone who may read this conversation: whoever started it, whoever handles it, and anyone it is shared with"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "job_number": {
+      "type": "string"
+    },
+    "last_message_at": {
+      "type": "string",
+      "description": "Full timestamp of the latest message"
+    },
+    "last_message_preview": {
+      "type": "string"
+    },
+    "last_direction": {
+      "type": "string",
+      "enum": [
+        "inbound",
+        "outbound",
+        "note"
+      ],
+      "default": "inbound"
+    }
+  },
+  "required": [
+    "subject"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.assignee_email": "{{user.email}}"
+        },
+        {
+          "data.participant_emails": {
+            "$in": [
+              "{{user.email}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.assignee_email": "{{user.email}}"
+        },
+        {
+          "data.participant_emails": {
+            "$in": [
+              "{{user.email}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

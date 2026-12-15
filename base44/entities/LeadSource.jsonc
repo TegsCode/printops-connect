@@ -1,0 +1,70 @@
+{
+  "name": "LeadSource",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The advertising channel or campaign name, e.g. Packaging Ads"
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "advertising",
+        "field_marketing",
+        "cold_calling",
+        "referral",
+        "walk_in",
+        "organic",
+        "direct",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "pink",
+        "yellow",
+        "gray",
+        "blue",
+        "gray"
+      ],
+      "default": "advertising"
+    },
+    "campaign": {
+      "type": "string",
+      "description": "The specific campaign or list, e.g. Alaba prospect database"
+    },
+    "description": {
+      "type": "string"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

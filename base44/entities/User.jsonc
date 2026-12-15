@@ -1,0 +1,33 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "staff_title": {
+      "type": "string",
+      "description": "What this person does, e.g. Press operator"
+    },
+    "permanent_admin": {
+      "type": "boolean",
+      "default": false,
+      "description": "Founding admin: cannot be demoted",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "description": "{ grants: [...] } \u2014 set by an admin only",
+      "rls": {
+        "update": {
+          "user_condition": {
+            "collaborator_role": "editor"
+          }
+        }
+      }
+    }
+  }
+}

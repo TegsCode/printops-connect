@@ -1,0 +1,44 @@
+{
+  "name": "MergeDismissal",
+  "type": "object",
+  "properties": {
+    "client_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Profiles that must never be suggested together again"
+    },
+    "client_names": {
+      "type": "string"
+    },
+    "dismissed_by": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "client_ids"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

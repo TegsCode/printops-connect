@@ -1,0 +1,148 @@
+{
+  "name": "Client",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Contact person or individual customer name"
+    },
+    "business_name": {
+      "type": "string",
+      "description": "Trading / company name for business clients"
+    },
+    "client_type": {
+      "type": "string",
+      "enum": [
+        "business",
+        "individual"
+      ],
+      "enumColors": [
+        "blue",
+        "purple"
+      ],
+      "default": "business"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "alt_phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "job_count": {
+      "type": "number",
+      "default": 0
+    },
+    "total_billed": {
+      "type": "number",
+      "default": 0
+    },
+    "total_paid": {
+      "type": "number",
+      "default": 0
+    },
+    "outstanding": {
+      "type": "number",
+      "default": 0
+    },
+    "mention_count": {
+      "type": "number",
+      "default": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "dormant",
+        "lead",
+        "archived"
+      ],
+      "enumColors": [
+        "green",
+        "gray",
+        "blue",
+        "gray"
+      ],
+      "default": "active"
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

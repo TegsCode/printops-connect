@@ -1,0 +1,247 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "business_name": {
+      "type": "string",
+      "description": "Trading or company name of the prospect"
+    },
+    "name": {
+      "type": "string",
+      "description": "Contact person"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "alt_phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "shop_location": {
+      "type": "string",
+      "description": "Market, shop or landmark for field visits"
+    },
+    "business_category": {
+      "type": "string",
+      "enum": [
+        "individual",
+        "business"
+      ],
+      "enumColors": [
+        "purple",
+        "blue"
+      ],
+      "default": "business"
+    },
+    "industry": {
+      "type": "string",
+      "description": "What sector the business is in"
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Products or services they commonly buy or asked about"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_name": {
+      "type": "string"
+    },
+    "source_channel": {
+      "type": "string",
+      "description": "Advertising, field marketing, cold calling, referral and so on"
+    },
+    "campaign": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string",
+      "description": "Person responsible for moving this prospect forward"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "assigned_marketer": {
+      "type": "string",
+      "description": "Field marketer who brought the contact in"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "working",
+        "qualified",
+        "converted",
+        "lost",
+        "dormant"
+      ],
+      "enumColors": [
+        "blue",
+        "yellow",
+        "purple",
+        "green",
+        "red",
+        "gray"
+      ],
+      "default": "new"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "red"
+      ],
+      "default": "normal"
+    },
+    "estimated_value": {
+      "type": "number",
+      "default": 0
+    },
+    "estimated_quantity": {
+      "type": "number",
+      "default": 0
+    },
+    "budget_known": {
+      "type": "boolean",
+      "default": false
+    },
+    "decision_maker": {
+      "type": "string"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "When they expect to buy, in their words"
+    },
+    "quotation_given": {
+      "type": "boolean",
+      "default": false
+    },
+    "next_action": {
+      "type": "string",
+      "description": "The one thing that moves this lead forward"
+    },
+    "next_action_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "re_engage_on": {
+      "type": "string",
+      "format": "date",
+      "description": "Date to revisit a lost or quiet lead"
+    },
+    "lost_reason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Set once the lead has been converted into a client"
+    },
+    "converted_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "sheet_connection_id": {
+      "type": "string",
+      "description": "The connected Google Sheet this lead came from"
+    },
+    "sheet_name": {
+      "type": "string",
+      "description": "The tab in that sheet"
+    },
+    "last_activity": {
+      "type": "string",
+      "format": "date"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.owner_email": ""
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.owner_email": ""
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "FuturePlan",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The change we want to make later"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Enough context to pick it up without starting over"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

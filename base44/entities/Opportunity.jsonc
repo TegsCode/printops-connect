@@ -1,0 +1,205 @@
+{
+  "name": "Opportunity",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "What the shop might sell, in a few words"
+    },
+    "lead_id": {
+      "type": "string",
+      "description": "The prospect this opportunity belongs to"
+    },
+    "lead_name": {
+      "type": "string"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "value": {
+      "type": "number",
+      "default": 0,
+      "description": "What the deal is worth if it lands"
+    },
+    "pipeline_id": {
+      "type": "string"
+    },
+    "pipeline_name": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "default": "new",
+      "description": "Stage name inside the chosen pipeline"
+    },
+    "stage_since": {
+      "type": "string",
+      "format": "date",
+      "description": "The day the deal entered its current stage"
+    },
+    "probability": {
+      "type": "number",
+      "default": 50,
+      "description": "How likely it is to land, in percent"
+    },
+    "expected_close": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "owner_email": {
+      "type": "string"
+    },
+    "stage_owner_id": {
+      "type": "string",
+      "description": "Person responsible for the current stage"
+    },
+    "stage_owner_name": {
+      "type": "string"
+    },
+    "stage_owner_email": {
+      "type": "string"
+    },
+    "owner_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Every ownership transfer: from, to, by, at, reason"
+    },
+    "source_id": {
+      "type": "string"
+    },
+    "source_name": {
+      "type": "string"
+    },
+    "campaign": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Where the opportunity came from"
+    },
+    "next_step": {
+      "type": "string",
+      "description": "The one thing that moves this deal forward"
+    },
+    "next_step_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_contact": {
+      "type": "string",
+      "description": "What was said or agreed in the last contact"
+    },
+    "last_contact_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the last contact happened"
+    },
+    "contact_log": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      },
+      "description": "Every earlier contact: note, date, stage, logged_at"
+    },
+    "lost_reason": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "job_number": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.stage_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "data.stage_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

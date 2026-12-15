@@ -1,0 +1,221 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Neutral, quiet surfaces: white cards on a cool paper grey. */
+    --background: 210 24% 98%;
+    --foreground: 222 33% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 33% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 33% 15%;
+    --primary: 222 32% 17%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 16% 96%;
+    --secondary-foreground: 222 30% 20%;
+    --muted: 220 16% 96%;
+    --muted-foreground: 220 9% 44%;
+    --accent: 20 84% 45%;
+    --accent-foreground: 0 0% 100%;
+    --gold: 40 92% 55%;
+    --gold-foreground: 34 70% 12%;
+    --destructive: 0 70% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 14% 90%;
+    --input: 220 13% 87%;
+    --ring: 222 30% 35%;
+
+    /* Hairlines. `ink` is only a slightly stronger rule than `border`. */
+    --ink: 220 14% 91%;
+    --ink-soft: 220 10% 78%;
+    --block-shadow: 222 40% 20%;
+
+    --chart-1: 20 84% 45%;
+    --chart-2: 158 64% 30%;
+    --chart-3: 222 32% 30%;
+    --chart-4: 32 85% 42%;
+    --chart-5: 214 75% 44%;
+    --success: 158 64% 30%;
+    --warning: 32 85% 36%;
+    --info: 214 75% 42%;
+    --special: 265 52% 50%;
+    --panel: 222 32% 13%;
+    --panel-foreground: 210 20% 96%;
+
+    --radius: 0.6rem;
+    --font-heading: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 24% 24%;
+    --sidebar-primary: 222 32% 17%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 16% 96%;
+    --sidebar-accent-foreground: 222 30% 20%;
+    --sidebar-border: 220 14% 90%;
+    --sidebar-ring: 222 30% 35%;
+  }
+
+  .dark {
+    --background: 222 26% 8%;
+    --foreground: 210 20% 94%;
+    --card: 222 22% 11%;
+    --card-foreground: 210 20% 94%;
+    --popover: 222 22% 12%;
+    --popover-foreground: 210 20% 94%;
+    --primary: 210 20% 94%;
+    --primary-foreground: 222 26% 10%;
+    --secondary: 222 16% 16%;
+    --secondary-foreground: 210 20% 92%;
+    --muted: 222 16% 15%;
+    --muted-foreground: 218 10% 62%;
+    --accent: 22 88% 56%;
+    --accent-foreground: 222 26% 9%;
+    --gold: 42 95% 58%;
+    --gold-foreground: 34 70% 10%;
+    --destructive: 0 72% 60%;
+    --destructive-foreground: 222 26% 9%;
+    --border: 222 14% 21%;
+    --input: 222 14% 24%;
+    --ring: 210 20% 70%;
+
+    --ink: 222 13% 22%;
+    --ink-soft: 222 12% 34%;
+    --block-shadow: 222 60% 2%;
+
+    --chart-1: 22 88% 56%;
+    --chart-2: 158 55% 50%;
+    --chart-3: 210 16% 74%;
+    --chart-4: 38 90% 60%;
+    --chart-5: 214 85% 66%;
+    --success: 158 55% 50%;
+    --warning: 38 90% 58%;
+    --info: 214 85% 66%;
+    --special: 265 72% 70%;
+    --panel: 222 30% 6%;
+    --panel-foreground: 210 20% 94%;
+
+    --sidebar-background: 222 22% 10%;
+    --sidebar-foreground: 210 18% 88%;
+    --sidebar-primary: 210 20% 94%;
+    --sidebar-primary-foreground: 222 26% 10%;
+    --sidebar-accent: 222 16% 16%;
+    --sidebar-accent-foreground: 210 20% 92%;
+    --sidebar-border: 222 14% 21%;
+    --sidebar-ring: 210 20% 70%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  /* Phones zoom the whole page when a field under 16px takes focus, which
+     leaves the app looking broken. One rule keeps typing steady. */
+  @media (max-width: 640px) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-semibold tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-accent/20 text-foreground;
+  }
+}
+
+@layer components {
+  /* The standard surface: white, hairline rule, one very soft shadow. */
+  .card-block {
+    @apply rounded-block border border-ink bg-card shadow-block;
+  }
+
+  .card-block-flat {
+    @apply rounded-block border border-ink bg-card;
+  }
+
+  .card-panel {
+    @apply rounded-block border border-panel bg-panel text-panel-foreground;
+  }
+
+  .press-block {
+    @apply transition-colors duration-150 ease-out;
+  }
+
+  .press-block:hover {
+    @apply border-ink-soft bg-secondary/60;
+  }
+
+  /* Picking specific profiles fills the action with gold, swiping in from
+     both edges at once and settling on solid gold. */
+  .action-fill {
+    @apply relative isolate overflow-hidden;
+  }
+
+  .action-fill::before,
+  .action-fill::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: -1;
+    background: hsl(var(--gold));
+    pointer-events: none;
+    animation: action-swipe 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .action-fill::before {
+    left: 0;
+    transform-origin: left center;
+  }
+
+  .action-fill::after {
+    right: 0;
+    transform-origin: right center;
+  }
+
+  .action-fill-soft::before,
+  .action-fill-soft::after {
+    background: hsl(var(--gold) / 0.35);
+  }
+
+  .label-eyebrow {
+    @apply text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted-foreground;
+  }
+
+  .stat-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground;
+  }
+
+  .display-number {
+    @apply font-heading font-semibold leading-none tracking-tight text-foreground;
+  }
+}
+
+@keyframes action-swipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "name": "ClientMention",
+  "type": "object",
+  "properties": {
+    "raw_name": {
+      "type": "string",
+      "description": "Exactly what was typed into a form"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "address": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "job",
+        "payment",
+        "manual"
+      ],
+      "default": "job"
+    },
+    "client_id": {
+      "type": "string",
+      "description": "Set once the mention is linked to a client profile"
+    },
+    "times_seen": {
+      "type": "number",
+      "default": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unresolved",
+        "linked",
+        "promoted"
+      ],
+      "default": "unresolved"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date"
+    }
+  },
+  "required": [
+    "raw_name"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "role": "user"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

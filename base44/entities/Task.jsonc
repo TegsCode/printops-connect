@@ -1,0 +1,367 @@
+{
+  "name": "Task",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "follow_up",
+        "project",
+        "system"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "gray"
+      ],
+      "default": "manual",
+      "description": "Where the task came from: typed by staff, a customer follow-up, a project, or the system"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "sales",
+        "marketing",
+        "operations",
+        "finance",
+        "admin",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "gray",
+        "green",
+        "yellow",
+        "gray"
+      ],
+      "default": "operations"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "todo",
+        "in_progress",
+        "waiting",
+        "done",
+        "cancelled"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "todo"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high",
+        "urgent"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "yellow",
+        "red"
+      ],
+      "default": "normal"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "completed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "assignee_id": {
+      "type": "string"
+    },
+    "assignee_name": {
+      "type": "string"
+    },
+    "assignee_email": {
+      "type": "string"
+    },
+    "created_by_name": {
+      "type": "string"
+    },
+    "created_by_email": {
+      "type": "string"
+    },
+    "member_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Everyone who may see this task: its creator, its assignee and the project's people"
+    },
+    "client_id": {
+      "type": "string"
+    },
+    "client_name": {
+      "type": "string"
+    },
+    "lead_id": {
+      "type": "string",
+      "description": "The lead this task follows up with"
+    },
+    "lead_name": {
+      "type": "string"
+    },
+    "job_id": {
+      "type": "string"
+    },
+    "job_number": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "opportunity_id": {
+      "type": "string",
+      "description": "The pipeline process this task moves forward"
+    },
+    "pipeline_stage": {
+      "type": "string",
+      "description": "The pipeline stage this task belongs to"
+    },
+    "next_contact_date": {
+      "type": "string",
+      "format": "date",
+      "description": "The next contact date the owner proposes when sending the task for approval"
+    },
+    "next_contact_text": {
+      "type": "string",
+      "description": "What the owner proposes the next contact should be when sending the task for approval"
+    },
+    "advance_stage": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether approval moves the lead or client to the next pipeline stage"
+    },
+    "next_stage_owner_id": {
+      "type": "string"
+    },
+    "next_stage_owner_name": {
+      "type": "string"
+    },
+    "next_stage_owner_email": {
+      "type": "string",
+      "description": "The person chosen to take the lead when it moves to the next stage"
+    },
+    "reschedule_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "none",
+      "description": "A due-date move waits for an admin before it takes effect"
+    },
+    "proposed_due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "reschedule_reason": {
+      "type": "string"
+    },
+    "reschedule_submitted_by": {
+      "type": "string"
+    },
+    "reschedule_submitted_by_email": {
+      "type": "string"
+    },
+    "reschedule_submitted_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "reschedule_reviewed_by": {
+      "type": "string"
+    },
+    "reschedule_reviewed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "reschedule_note": {
+      "type": "string"
+    },
+    "approval_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "none",
+      "description": "Pipeline tasks wait for an admin before they count as done"
+    },
+    "submitted_by": {
+      "type": "string"
+    },
+    "submitted_by_email": {
+      "type": "string"
+    },
+    "submitted_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "reviewed_by": {
+      "type": "string"
+    },
+    "reviewed_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Why the task was sent back or approved"
+    },
+    "parent_task_id": {
+      "type": "string",
+      "description": "Set when this task is a subtask of another task"
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Task ids that must be finished first"
+    },
+    "recurrence": {
+      "type": "string",
+      "enum": [
+        "none",
+        "daily",
+        "weekly",
+        "biweekly",
+        "monthly"
+      ],
+      "default": "none"
+    },
+    "recurrence_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "What happened when the task was completed"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.assignee_email": "{{user.email}}"
+        },
+        {
+          "data.member_emails": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "data.assignee_email": "{{user.email}}"
+        },
+        {
+          "data.member_emails": {
+            "$in": [
+              "{{user.email}}"
+            ]
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.created_by_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

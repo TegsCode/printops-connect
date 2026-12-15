@@ -1,0 +1,63 @@
+{
+  "name": "SheetConnection",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "A name for this sheet, e.g. Packaging leads"
+    },
+    "url": {
+      "type": "string",
+      "description": "The Apps Script /exec web app address for this sheet"
+    },
+    "active": {
+      "type": "boolean",
+      "default": true
+    },
+    "sync_direction": {
+      "type": "string",
+      "enum": [
+        "sheet_to_app",
+        "app_to_sheet",
+        "two_way"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "sheet_to_app",
+      "description": "Which way this sheet syncs: sheet to app, app to sheet, or both"
+    },
+    "last_sync": {
+      "type": "string",
+      "description": "When this sheet last synced and what changed"
+    }
+  },
+  "required": [
+    "name",
+    "url"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
